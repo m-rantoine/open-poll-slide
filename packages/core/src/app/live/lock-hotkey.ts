@@ -12,6 +12,26 @@ export function lockToggleAction(state: QuestionStateRow['state'] | undefined) {
   return null;
 }
 
+// A mouse click leaves focus on the button it pressed (fullscreen, Next, Pause…). Enter must still
+// lock or unlock then; only a control reached with Tab keeps Enter for itself.
+let focusFromPointer = false;
+if (typeof window !== 'undefined') {
+  window.addEventListener(
+    'pointerdown',
+    () => {
+      focusFromPointer = true;
+    },
+    true,
+  );
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Tab') focusFromPointer = false;
+    },
+    true,
+  );
+}
+
 // Enter flips a question between locked and open. A stopped (ended) question is left alone.
 export function useLockHotkey(
   data: LiveData | undefined,
@@ -33,7 +53,8 @@ export function useLockHotkey(
     if (!enabled || !questionId) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Enter' || e.repeat || e.defaultPrevented || hasModifier(e)) return;
-      if (isTypingTarget(e.target) || isShortcutControlTarget(e.target)) return;
+      if (isTypingTarget(e.target)) return;
+      if (isShortcutControlTarget(e.target) && !focusFromPointer) return;
       const { data: live, t: locale } = latest.current;
       if (!live) return;
       const actual = live.states[questionId]?.state;
