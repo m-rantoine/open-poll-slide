@@ -640,6 +640,8 @@ export const ja: Locale = {
     noAccount: 'アカウントをお持ちでない方は作成',
     haveAccount: 'アカウントをお持ちの方はサインイン',
     checkEmail: 'メールを確認してアカウントを有効化し、サインインしてください。',
+    or: 'または',
+    continueWithGoogle: 'Google で続行',
     signUpDomainHint: '{domains} のアドレスを使用してください。',
     joinSession: 'セッションに参加',
     signedInAs: '{name} としてサインイン中',

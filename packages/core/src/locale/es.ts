@@ -639,6 +639,8 @@ export const es: Locale = {
     noAccount: '¿Aún no tienes cuenta? Crea una',
     haveAccount: '¿Ya tienes una cuenta? Inicia sesión',
     checkEmail: 'Revisa tu correo para confirmar tu cuenta y luego inicia sesión.',
+    or: 'o',
+    continueWithGoogle: 'Continuar con Google',
     signUpDomainHint: 'Usa tu dirección de {domains}.',
     joinSession: 'Unirse a una sesión',
     signedInAs: 'Sesión iniciada como {name}',

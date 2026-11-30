@@ -662,6 +662,8 @@ export type Locale = {
     noAccount: string;
     haveAccount: string;
     checkEmail: string;
+    or: string;
+    continueWithGoogle: string;
     /** template: "Use your {domains} address." */
     signUpDomainHint: string;
     joinSession: string;

@@ -647,6 +647,8 @@ export const frCA: Locale = {
     noAccount: 'Pas encore de compte? Créez-en un',
     haveAccount: 'Vous avez déjà un compte? Connectez-vous',
     checkEmail: 'Vérifiez vos courriels pour confirmer votre compte, puis connectez-vous.',
+    or: 'ou',
+    continueWithGoogle: 'Continuer avec Google',
     signUpDomainHint: 'Utilisez votre adresse {domains}.',
     joinSession: 'Rejoindre une session',
     signedInAs: 'Connecté en tant que {name}',

@@ -633,6 +633,8 @@ export const en: Locale = {
     noAccount: 'No account yet? Create one',
     haveAccount: 'Already have an account? Sign in',
     checkEmail: 'Check your email to confirm your account, then sign in.',
+    or: 'or',
+    continueWithGoogle: 'Continue with Google',
     signUpDomainHint: 'Use your {domains} address.',
     joinSession: 'Join a session',
     signedInAs: 'Signed in as {name}',
