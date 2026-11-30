@@ -1,5 +1,11 @@
 # @open-slide/core
 
+## 1.1.1
+
+### Patch Changes
+
+- [`48421e8`](https://github.com/m-rantoine/open-poll-slide/commit/48421e8e8f7a0ce3319d91064d08310f4a717e7b) - Enter now locks or unlocks the question after clicking a button such as Next or fullscreen, instead of pressing that button again.
+
 ## 1.1.0
 
 ### Minor Changes
