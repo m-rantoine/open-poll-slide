@@ -1,5 +1,11 @@
 # @open-slide/core
 
+## 1.1.0
+
+### Minor Changes
+
+- [`38c59a2`](https://github.com/m-rantoine/open-poll-slide/commit/38c59a235ef7f06d673b58807e8bd2bcf554333c) - Add an opt-in "Continue with Google" button to the live sign-in form.
+
 ## 1.0.0
 
 ### Major Changes
