@@ -280,6 +280,7 @@ export function openSlidePlugin(opts: OpenSlidePluginOptions): Plugin {
                 allowedEmailDomains: env.OPEN_SLIDE_ALLOWED_EMAIL_DOMAINS?.split(',')
                   .map((d) => d.trim())
                   .filter(Boolean),
+                googleSignIn: env.OPEN_SLIDE_GOOGLE_SIGN_IN === 'true',
               }
             : undefined);
         const siteLabel = normalizeSiteLabel(base?.siteLabel) ?? envSite ?? undefined;

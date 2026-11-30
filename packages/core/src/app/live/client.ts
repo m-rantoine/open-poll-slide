@@ -20,5 +20,7 @@ export function getClient(): Client {
 
 export const allowedEmailDomains = config.live?.allowedEmailDomains ?? [];
 
+export const googleSignIn = Boolean(config.live?.googleSignIn);
+
 /** Set when several sites share one database; null otherwise. */
 export const siteLabel = normalizeSiteLabel(config.live?.siteLabel);

@@ -14,7 +14,7 @@ import { Outlet } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { format, useLocale } from '@/lib/use-locale';
-import { allowedEmailDomains, getClient, liveConfigured } from './client';
+import { allowedEmailDomains, getClient, googleSignIn, liveConfigured } from './client';
 
 type AuthState = {
   loading: boolean;
@@ -179,6 +179,21 @@ export function AuthForm({ heading }: { heading: string }) {
     setBusy(false);
   };
 
+  const signInWithGoogle = async () => {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    const { error: err } = await getClient().auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.href },
+    });
+    // On success the browser leaves for Google, so only a failure needs the form back.
+    if (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  };
+
   return (
     <LiveShell>
       <form onSubmit={submit} className="flex w-full max-w-sm flex-col gap-3">
@@ -219,6 +234,24 @@ export function AuthForm({ heading }: { heading: string }) {
         <Button type="submit" disabled={busy} className="h-9">
           {mode === 'sign-in' ? t.live.signIn : t.live.createAccount}
         </Button>
+        {googleSignIn && (
+          <>
+            <div className="flex items-center gap-3 text-[12px] text-muted-foreground">
+              <span className="h-px flex-1 bg-border" />
+              {t.live.or}
+              <span className="h-px flex-1 bg-border" />
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={busy}
+              onClick={signInWithGoogle}
+              className="h-9"
+            >
+              {t.live.continueWithGoogle}
+            </Button>
+          </>
+        )}
         <button
           type="button"
           className="text-[12.5px] text-muted-foreground underline-offset-4 hover:underline"

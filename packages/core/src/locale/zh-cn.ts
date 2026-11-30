@@ -630,6 +630,8 @@ export const zhCN: Locale = {
     noAccount: '还没有账户？立即创建',
     haveAccount: '已有账户？去登录',
     checkEmail: '请查收邮件确认账户，然后登录。',
+    or: '或',
+    continueWithGoogle: '使用 Google 继续',
     signUpDomainHint: '请使用你的 {domains} 邮箱。',
     joinSession: '加入会话',
     signedInAs: '已登录：{name}',

@@ -13,6 +13,11 @@ export type OpenSlideLiveConfig = {
   /** Shown on the sign-up form; enforcement lives in the database hook. */
   allowedEmailDomains?: string[];
   /**
+   * Shows a "Continue with Google" button on the sign-in form. The Google provider must also be
+   * enabled in Supabase Auth. Can also be set with `OPEN_SLIDE_GOOGLE_SIGN_IN=true`.
+   */
+  googleSignIn?: boolean;
+  /**
    * Tells sites that share one database apart, for example one per course. Sessions started here
    * carry it, and this site lists and joins only its own. Letters, digits, dots, dashes and
    * underscores, up to 40 characters. Can also be set with `OPEN_SLIDE_SITE_LABEL`.

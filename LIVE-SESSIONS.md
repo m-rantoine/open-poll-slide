@@ -36,6 +36,10 @@ OPEN_SLIDE_ALLOWED_EMAIL_DOMAINS=school.example
 OPEN_SLIDE_SITE_LABEL=bio-11
 ```
 
+## Google sign-in (optional)
+
+Add `OPEN_SLIDE_GOOGLE_SIGN_IN=true` (or `live: { googleSignIn: true }`) to show a "Continue with Google" button. In Google Cloud, create an OAuth client (type *Web application*) whose authorized redirect URI is `https://<ref>.supabase.co/auth/v1/callback`. In Supabase, enable Authentication → Providers → Google with that client id and secret, and add each site's URL to Authentication → URL Configuration → Redirect URLs. The sign-up domain hook applies to Google accounts too, and the account gets its Google name as display name (migration `20261130000100`).
+
 Only the publishable key is read; it is meant for browsers. Never put the service-role or secret key here. (You can alternatively set `live: { supabaseUrl, supabaseKey }` in `open-slide.config.ts`.) Without these variables the live features stay hidden and everything else works as before.
 
 **3. Run it.** `pnpm dev`, open the `live-quiz-demo` deck, and choose Present ▾ → *Start host-paced session*.

@@ -20,6 +20,7 @@ declare module 'virtual:open-slide/config' {
       supabaseUrl: string;
       supabaseKey: string;
       allowedEmailDomains?: string[];
+      googleSignIn?: boolean;
       siteLabel?: string;
     };
     build: {

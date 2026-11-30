@@ -630,6 +630,8 @@ export const zhTW: Locale = {
     noAccount: '還沒有帳戶？立即建立',
     haveAccount: '已有帳戶？前往登入',
     checkEmail: '請查收郵件確認帳戶，然後登入。',
+    or: '或',
+    continueWithGoogle: '使用 Google 繼續',
     signUpDomainHint: '請使用你的 {domains} 電子郵件。',
     joinSession: '加入工作階段',
     signedInAs: '已登入：{name}',
