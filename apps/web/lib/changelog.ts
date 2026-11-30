@@ -51,8 +51,22 @@ export const eras: Era[] = [
     label: 'open-poll-slide',
     title: 'open-poll-slide',
     blurb: 'A fork of open-slide that turns decks into live classroom polls.',
-    span: 'Oct 2026',
+    span: 'Oct – Nov 2026',
     releases: [
+      {
+        line: '1.1',
+        version: '1.1.0',
+        date: '2026-11-30',
+        kind: 'feature',
+        title: 'Sign in with Google',
+        summary:
+          'The live sign-in form can now offer a “Continue with Google” button, so students and hosts skip the password.',
+        highlights: [
+          'Turn it on with `OPEN_SLIDE_GOOGLE_SIGN_IN=true` once the Google provider is enabled in Supabase.',
+          'The sign-up domain limit still applies, and new accounts take their Google name as display name.',
+        ],
+        contributors: ['m-rantoine'],
+      },
       {
         line: '1.0',
         version: '1.0.0',
